@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference - Synapse Documentation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <nav class="docs-sidebar">
+    <a href="../index.html" class="docs-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+        <line x1="12" y1="22" x2="12" y2="15.5" />
+        <polyline points="22,8.5 12,15.5 2,8.5" />
+        <polyline points="2,15.5 12,8.5 22,15.5" />
+        <line x1="12" y1="2" x2="12" y2="8.5" />
+      </svg>
+      Synapse
+    </a>
+    <div class="nav-group">
+      <div class="nav-group-title">Overview</div>
+      <a href="index.html" class="nav-link">Getting Started</a>
+      <a href="core-concepts.html" class="nav-link">Core Concepts</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Features</div>
+      <a href="issues.html" class="nav-link">Issues & Views</a>
+      <a href="cycles.html" class="nav-link">Cycles & Sprints</a>
+      <a href="roadmaps.html" class="nav-link">Roadmaps</a>
+      <a href="workflows.html" class="nav-link">Workflows</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Advanced</div>
+      <a href="git-integration.html" class="nav-link">Git Integrations</a>
+      <a href="api.html" class="nav-link active">API Reference</a>
+      <a href="teams.html" class="nav-link">Team Management</a>
+      <a href="shortcuts.html" class="nav-link">Keyboard Shortcuts</a>
+    </div>
+  </nav>
+
+  <main class="docs-content">
+    <h1>API Reference</h1>
+    <p class="page-subtitle">Build integrations and extend Synapse with our GraphQL API.</p>
+
+    <h2>Authentication</h2>
+    <p>Authenticate your requests by sending your API key in the `Authorization` header.</p>
+    <div class="code-block">
+      <pre><code>Authorization: Api-Key &lt;your_api_key&gt;</code></pre>
+    </div>
+    <p>You can generate an API key in <strong>Settings > My Account > API</strong>.</p>
+
+    <h2>GraphQL Endpoint</h2>
+    <p>All requests should be sent to:</p>
+    <div class="code-block">
+      <pre><code>POST https://api.synapse.dev/graphql</code></pre>
+    </div>
+
+    <h2>Example Usage</h2>
+    <p>Here is an example of how to fetch the currently authenticated user.</p>
+
+    <h3>Request</h3>
+    <div class="code-block">
+      <pre><code>query {
+  viewer {
+    id
+    name
+    email
+  }
+}</code></pre>
+    </div>
+
+    <h3>Response</h3>
+    <div class="code-block">
+      <pre><code>{
+  "data": {
+    "viewer": {
+      "id": "user_123xyz",
+      "name": "Alex Smith",
+      "email": "alex@example.com"
+    }
+  }
+}</code></pre>
+    </div>
+
+    <h2>Common Objects</h2>
+
+    <h3>Issue</h3>
+    <p>The core building block of Synapse.</p>
+    <div class="code-block">
+      <pre><code>type Issue {
+  id: ID!
+  title: String!
+  description: String
+  state: WorkflowState!
+  assignee: User
+  priority: Int
+  subIssues: [Issue!]
+}</code></pre>
+    </div>
+
+    <h2>Rate Limits</h2>
+
+    <h3>Fetch Integration Issues</h3>
+    <pre><code>query {
+  issues(filter: { state: { name: "In Progress" } }) {
+    nodes {
+      id
+      title
+      identifier
+      assignee {
+        name
+      }
+    }
+  }
+}</code></pre>
+
+    <h3>Create an Issue</h3>
+    <pre><code>mutation {
+  issueCreate(
+    input: {
+      teamId: "team_123"
+      title: "Fix login bug"
+      description: "User cannot log in with email"
+      priority: HIGH
+    }
+  ) {
+    success
+    issue {
+      id
+      identifier
+    }
+  }
+}</code></pre>
+
+    <div class="callout">
+      <div class="callout-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        SDKs
+      </div>
+      <p>We provide official SDKs for Node.js, Python, and Go to make integration even easier. Check our <a
+          href="#">GitHub organization</a> for details.</p>
+    </div>
+  </main>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issues & Views - Synapse Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="docs-sidebar">
+        <a href="../index.html" class="docs-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <line x1="12" y1="22" x2="12" y2="15.5" />
+                <polyline points="22,8.5 12,15.5 2,8.5" />
+                <polyline points="2,15.5 12,8.5 22,15.5" />
+                <line x1="12" y1="2" x2="12" y2="8.5" />
+            </svg>
+            Synapse
+        </a>
+        <div class="nav-group">
+            <div class="nav-group-title">Overview</div>
+            <a href="index.html" class="nav-link">Getting Started</a>
+            <a href="core-concepts.html" class="nav-link">Core Concepts</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Features</div>
+            <a href="issues.html" class="nav-link active">Issues & Views</a>
+            <a href="cycles.html" class="nav-link">Cycles & Sprints</a>
+            <a href="roadmaps.html" class="nav-link">Roadmaps</a>
+            <a href="workflows.html" class="nav-link">Workflows</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Advanced</div>
+            <a href="git-integration.html" class="nav-link">Git Integrations</a>
+            <a href="api.html" class="nav-link">API Reference</a>
+            <a href="teams.html" class="nav-link">Team Management</a>
+            <a href="shortcuts.html" class="nav-link">Keyboard Shortcuts</a>
+        </div>
+    </nav>
+
+    <main class="docs-content">
+        <h1>Issues & Views</h1>
+        <p class="page-subtitle">Creating, organizing, and finding your work with precision.</p>
+
+        <h2>Creating Issues</h2>
+        <p>You can create an issue from anywhere in Synapse by pressing <kbd>C</kbd>. This opens the global issue
+            creator modal, which is designed for speed and keyboard efficiency.</p>
+
+        <div class="tip-box"
+            style="background: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 16px; margin: 24px 0;">
+            <strong>Pro Tip:</strong> You can create multiple issues in rapid succession by enabling "Create Another" in
+            the modal settings, or by pressing <kbd>Cmd</kbd> + <kbd>Enter</kbd> to save and open a new blank issue
+            immediately.
+        </div>
+
+        <h3>Rich Text Editor</h3>
+        <p>The editor supports full GitHub Flavored Markdown. You can format text without lifting your hands from the
+            keyboard.</p>
+
+        <table class="docs-table">
+            <thead>
+                <tr>
+                    <th>Element</th>
+                    <th>Markdown Syntax</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Heading 1</td>
+                    <td><code># Title</code></td>
+                </tr>
+                <tr>
+                    <td>Heading 2</td>
+                    <td><code>## Subtitle</code></td>
+                </tr>
+                <tr>
+                    <td>Bold</td>
+                    <td><code>**text**</code></td>
+                </tr>
+                <tr>
+                    <td>Italic</td>
+                    <td><code>*text*</code></td>
+                </tr>
+                <tr>
+                    <td>List</td>
+                    <td><code>- item</code> or <code>1. item</code></td>
+                </tr>
+                <tr>
+                    <td>Checklist</td>
+                    <td><code>- [ ] Task</code></td>
+                </tr>
+                <tr>
+                    <td>Code Block</td>
+                    <td><code>```javascript ... ```</code></td>
+                </tr>
+                <tr>
+                    <td>Quote</td>
+                    <td><code>&gt; Quote</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Sub-issues and Hierarchy</h2>
+        <p>Synapse supports infinite issue nesting. Break down complex features into manageable tasks using sub-issues.
+        </p>
+        <ul>
+            <li><strong>Parent Issues:</strong> Great for tracking large features or "Epics".</li>
+            <li><strong>Sub-issues:</strong> Individual tasks required to complete the parent.</li>
+        </ul>
+        <p>To add a sub-issue, open an issue and press <kbd>Shift</kbd> + <kbd>Cmd</kbd> + <kbd>O</kbd>, or click the
+            "Add sub-issue" button in the sidebar.</p>
+
+        <h2>Filtering and Views</h2>
+        <p>Views are saved filters that help you focus on specific sets of issues. Synapse's filtering engine is
+            powerful and compostable.</p>
+
+        <h3>Filter Properties</h3>
+        <p>You can combine multiple properties to create exact queries:</p>
+        <ul>
+            <li><code>assignee:</code> - Who is working on it (e.g., <code>assignee:me</code> or
+                <code>assignee:@sarah</code>)</li>
+            <li><code>state:</code> - Status of the issue (e.g., <code>state:started</code>, <code>state:backlog</code>)
+            </li>
+            <li><code>priority:</code> - Urgency level (e.g., <code>priority:high</code>)</li>
+            <li><code>project:</code> - The project it belongs to</li>
+            <li><code>cycle:</code> - The sprint iteration (e.g., <code>cycle:active</code>)</li>
+        </ul>
+
+        <h3>Example Views</h3>
+        <p>Here are some common views used by high-performance teams:</p>
+        <ul>
+            <li><strong>My Priorities:</strong> <code>assignee:me state:started priority:high</code></li>
+            <li><strong>Triage Inbox:</strong> <code>state:triage assignee:none</code></li>
+            <li><strong>Stale Issues:</strong> <code>state:started updated < -14d</code></li>
+        </ul>
+
+        <h2>Board vs. List Layouts</h2>
+        <p>Every view in Synapse can be visualized in different ways depending on your needs.</p>
+
+        <h3>List View (<kbd>L</kbd>)</h3>
+        <p>The default view. Optimized for scanning large numbers of issues. Supports multi-select (<kbd>Shift</kbd> +
+            Click) for bulk editing.</p>
+
+        <h3>Board View (<kbd>B</kbd>)</h3>
+        <p>A Kanban-style layout grouped by status (default), assignee, priority, or cycle. Drag and drop cards to
+            update their properties.</p>
+    </main>
+</body>
+
+</html>

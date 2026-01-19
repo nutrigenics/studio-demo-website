@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Integrations - Synapse Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="docs-sidebar">
+        <a href="../index.html" class="docs-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <line x1="12" y1="22" x2="12" y2="15.5" />
+                <polyline points="22,8.5 12,15.5 2,8.5" />
+                <polyline points="2,15.5 12,8.5 22,15.5" />
+                <line x1="12" y1="2" x2="12" y2="8.5" />
+            </svg>
+            Synapse
+        </a>
+        <div class="nav-group">
+            <div class="nav-group-title">Overview</div>
+            <a href="index.html" class="nav-link">Getting Started</a>
+            <a href="core-concepts.html" class="nav-link">Core Concepts</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Features</div>
+            <a href="issues.html" class="nav-link">Issues & Views</a>
+            <a href="cycles.html" class="nav-link">Cycles & Sprints</a>
+            <a href="roadmaps.html" class="nav-link">Roadmaps</a>
+            <a href="workflows.html" class="nav-link">Workflows</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Advanced</div>
+            <a href="git-integration.html" class="nav-link active">Git Integrations</a>
+            <a href="api.html" class="nav-link">API Reference</a>
+            <a href="teams.html" class="nav-link">Team Management</a>
+            <a href="shortcuts.html" class="nav-link">Keyboard Shortcuts</a>
+        </div>
+    </nav>
+
+    <main class="docs-content">
+        <h1>Git Integrations</h1>
+        <p class="page-subtitle">Sync your code with your project management automatically.</p>
+
+        <p>Synapse integrates deeply with GitHub, GitLab, and Bitbucket. This integration allows you to update issue
+            status directly from your code commits and Pull Requests.</p>
+
+        <h2>Connecting your Provider</h2>
+        <div class="steps-list">
+            <ol>
+                <li>Go to <strong>Workspace Settings > Integrations</strong>.</li>
+                <li>Select GitHub, GitLab, or Bitbucket.</li>
+                <li>Authorize the Synapse application to access your repositories.</li>
+                <li>Select which repositories should be linked to which Team.</li>
+            </ol>
+        </div>
+
+        <div class="tip-box"
+            style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 16px; margin: 24px 0;">
+            <strong>Pro Tip:</strong> You can link multiple repositories to a single Synapse team. This is great for
+            monorepos or microservices architectures.
+        </div>
+
+        <h2>Linking Issues to PRs</h2>
+        <p>There are three ways to link an issue to a Pull Request:</p>
+
+        <h3>1. Branch Names (Recommended)</h3>
+        <p>Include the issue ID in your branch name. Synapse will automatically detect this link.</p>
+        <div class="code-block">
+            <pre><code>git checkout -b feature/SYN-123-dark-mode</code></pre>
+        </div>
+        <p>We recommend the format <code>[user]/[issue-id]-[description]</code>.</p>
+
+        <h3>2. PR Title or Description</h3>
+        <p>Mention the issue ID in the title or description of your PR.</p>
+        <div class="code-block">
+            <pre><code>Title: Add dark mode preference (Fixes SYN-123)</code></pre>
+        </div>
+
+        <h3>3. Magic Words</h3>
+        <p>Use "magic words" in your commits to trigger status changes.</p>
+        <ul>
+            <li><code>Fixes SYN-123</code> - Moves issue to <strong>Done</strong>.</li>
+            <li><code>Closes SYN-123</code> - Moves issue to <strong>Done</strong>.</li>
+            <li><code>References SYN-123</code> - Links the PR but doesn't change status.</li>
+        </ul>
+
+        <h2>PR Status Badges</h2>
+        <p>Once linked, Synapse will display the live status of the PR directly on the issue card.</p>
+        <ul>
+            <li><span class="badge"
+                    style="background: #e0f2fe; color: #0284c7; padding: 2px 6px; border-radius: 4px;">Open</span> - PR
+                is open.</li>
+            <li><span class="badge"
+                    style="background: #fef3c7; color: #d97706; padding: 2px 6px; border-radius: 4px;">Review</span> -
+                Review requested.</li>
+            <li><span class="badge"
+                    style="background: #dcfce7; color: #16a34a; padding: 2px 6px; border-radius: 4px;">Merged</span> -
+                PR merged.</li>
+        </ul>
+    </main>
+</body>
+
+</html>

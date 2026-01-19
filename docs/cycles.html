@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycles & Sprints - Synapse Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="docs-sidebar">
+        <a href="../index.html" class="docs-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <line x1="12" y1="22" x2="12" y2="15.5" />
+                <polyline points="22,8.5 12,15.5 2,8.5" />
+                <polyline points="2,15.5 12,8.5 22,15.5" />
+                <line x1="12" y1="2" x2="12" y2="8.5" />
+            </svg>
+            Synapse
+        </a>
+        <div class="nav-group">
+            <div class="nav-group-title">Overview</div>
+            <a href="index.html" class="nav-link">Getting Started</a>
+            <a href="core-concepts.html" class="nav-link">Core Concepts</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Features</div>
+            <a href="issues.html" class="nav-link">Issues & Views</a>
+            <a href="cycles.html" class="nav-link active">Cycles & Sprints</a>
+            <a href="roadmaps.html" class="nav-link">Roadmaps</a>
+            <a href="workflows.html" class="nav-link">Workflows</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Advanced</div>
+            <a href="git-integration.html" class="nav-link">Git Integrations</a>
+            <a href="api.html" class="nav-link">API Reference</a>
+            <a href="teams.html" class="nav-link">Team Management</a>
+            <a href="shortcuts.html" class="nav-link">Keyboard Shortcuts</a>
+        </div>
+    </nav>
+
+    <main class="docs-content">
+        <h1>Cycles & Sprints</h1>
+        <p class="page-subtitle">Automated sprint planning for modern teams.</p>
+
+        <p>Cycles connect your issues to time. They act similarly to Sprints in Agile/Scrum methodologies but are
+            designed to be lower maintenance.</p>
+        <p class="page-subtitle">Build momentum and ship faster with automated sprints.</p>
+
+        <h2>The Cycle Methodology</h2>
+        <p>Cycles in Synapse are more than just arbitrary time boxes. They are designed to help teams maintain a healthy
+            heartbeat of delivery.</p>
+        <p>Unlike traditional sprints, Synapse Cycles are flexible. You can have multiple active cycles for different
+            teams (e.g., Engineering vs. Design) running on different cadences.</p>
+
+        <h2>Automated Management</h2>
+        <p>Synapse handles the administrative overhead of sprint planning for you.</p>
+
+        <h3>Cycle Automation</h3>
+        <p>When enabled, Synapse will automatically:</p>
+        <ul>
+            <li><strong>Start new cycles:</strong> Create the next cycle based on your configured duration (1, 2, 3, or
+                4 weeks).</li>
+            <li><strong>Rollover unfinished work:</strong> Any issue not completed by the end of the cycle is
+                automatically moved to the next one.</li>
+            <li><strong>Calculate Velocity:</strong> Your team's velocity is updated in real-time based on completed
+                story points.</li>
+        </ul>
+
+        <h2>Capacity Planning</h2>
+        <p>Avoid burnout by planning based on realistic capacity.</p>
+        <p>You can set individual capacity for each team member in the cycle settings. Synapse will warn you if a cycle
+            is overloaded compared to historical velocity.</p>
+
+        <div class="tip-box"
+            style="background: #fffbe6; border-left: 4px solid #f59e0b; padding: 16px; margin: 24px 0;">
+            <strong>Best Practice:</strong> We recommend planning for 80% of your theoretical capacity to account for
+            urgent bugs and unexpected complexity.
+        </div>
+
+        <h2>Cycle Stats & Insights</h2>
+        <p>The "Cycle Sidebar" gives you a bird's-eye view of progress:</p>
+        <ul>
+            <li><strong>Scope Creep:</strong> See how many points were added after the cycle started.</li>
+            <li><strong>Burn-down Chart:</strong> a visual representation of work remaining vs. time remaing.</li>
+            <li><strong>Completion Rate:</strong> The percentage of committed issues that were actually shipped.</li>
+        </ul>
+        <div class="callout">
+            <div class="callout-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="20" x2="12" y2="10"></line>
+                    <line x1="18" y1="20" x2="18" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="16"></line>
+                </svg>
+                Understanding Burn-up Charts
+            </div>
+            <p>Every cycle includes a burn-up chart. The gray line represents the scope (total story points), and the
+                green line represents completed points. Ideally, the green line meets the gray line by the end of the
+                cycle.</p>
+        </div>
+
+        <h2>Cycle Capacity</h2>
+        <p>You can set capacity for individual team members in settings to account for holidays or part-time work.
+            Synapse will warn you if you over-assign points to a member during planning.</p>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflows - Synapse Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="docs-sidebar">
+        <a href="../index.html" class="docs-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <line x1="12" y1="22" x2="12" y2="15.5" />
+                <polyline points="22,8.5 12,15.5 2,8.5" />
+                <polyline points="2,15.5 12,8.5 22,15.5" />
+                <line x1="12" y1="2" x2="12" y2="8.5" />
+            </svg>
+            Synapse
+        </a>
+        <div class="nav-group">
+            <div class="nav-group-title">Overview</div>
+            <a href="index.html" class="nav-link">Getting Started</a>
+            <a href="core-concepts.html" class="nav-link">Core Concepts</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Features</div>
+            <a href="issues.html" class="nav-link">Issues & Views</a>
+            <a href="cycles.html" class="nav-link">Cycles & Sprints</a>
+            <a href="roadmaps.html" class="nav-link">Roadmaps</a>
+            <a href="workflows.html" class="nav-link active">Workflows</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Advanced</div>
+            <a href="git-integration.html" class="nav-link">Git Integrations</a>
+            <a href="api.html" class="nav-link">API Reference</a>
+            <a href="teams.html" class="nav-link">Team Management</a>
+            <a href="shortcuts.html" class="nav-link">Keyboard Shortcuts</a>
+        </div>
+    </nav>
+
+    <main class="docs-content">
+        <h1>Workflows</h1>
+        <h2>Workflow Automations</h2>
+        <p>Synapse can automatically move issues between states based on external triggers.</p>
+
+        <h3>GitHub Triggers</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pull Request Opened</td>
+                    <td>Move to <code>In Progress</code></td>
+                </tr>
+                <tr>
+                    <td>Pull Request Review Requested</td>
+                    <td>Move to <code>In Review</code></td>
+                </tr>
+                <tr>
+                    <td>Pull Request Merged</td>
+                    <td>Move to <code>Done</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Auto-Close and Auto-Archive</h2>
+        <p>To keep your board clean, you can enable:</p>
+        <ul>
+            <li><strong>Auto-close:</strong> Issues that haven't been updated in X months are moved to Canceled.</li>
+            <li><strong>Auto-archive:</strong> Completed issues are archived after X weeks (still searchable, but
+                removed from board view).</li>
+        </ul>
+    </main>
+</body>
+
+</html>

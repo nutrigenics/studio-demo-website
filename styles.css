@@ -1182,7 +1182,7 @@ kbd {
    Footer
    ======================================== */
 .footer {
-    padding: var(--space-4xl) 0 var(--space-xl);
+    padding: var(--space-4xl) 0 120px;
 }
 
 .footer-grid {

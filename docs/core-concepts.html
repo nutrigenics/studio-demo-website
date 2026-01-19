@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Concepts - Synapse Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="docs-sidebar">
+        <a href="../index.html" class="docs-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <line x1="12" y1="22" x2="12" y2="15.5" />
+                <polyline points="22,8.5 12,15.5 2,8.5" />
+                <polyline points="2,15.5 12,8.5 22,15.5" />
+                <line x1="12" y1="2" x2="12" y2="8.5" />
+            </svg>
+            Synapse
+        </a>
+        <div class="nav-group">
+            <div class="nav-group-title">Overview</div>
+            <a href="index.html" class="nav-link">Getting Started</a>
+            <a href="core-concepts.html" class="nav-link active">Core Concepts</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Features</div>
+            <a href="issues.html" class="nav-link">Issues & Views</a>
+            <a href="cycles.html" class="nav-link">Cycles & Sprints</a>
+            <a href="roadmaps.html" class="nav-link">Roadmaps</a>
+            <a href="workflows.html" class="nav-link">Workflows</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Advanced</div>
+            <a href="git-integration.html" class="nav-link">Git Integrations</a>
+            <a href="api.html" class="nav-link">API Reference</a>
+            <a href="teams.html" class="nav-link">Team Management</a>
+            <a href="shortcuts.html" class="nav-link">Keyboard Shortcuts</a>
+        </div>
+    </nav>
+
+    <main class="docs-content">
+        <h1>Core Concepts</h1>
+        <p class="page-subtitle">Understanding the Synapse data model and hierarchy.</p>
+
+        <p>Synapse is built on a simple yet powerful hierarchy. Understanding these four core concepts will help you
+            structure your work effectively.</p>
+
+        <h2>1. Workspace</h2>
+        <p>The <strong>Workspace</strong> is the top-level container for your organization. It contains all your teams,
+            projects, users, and settings. Most companies only need one workspace.</p>
+        <p><em>Example: "Acme Corp"</em></p>
+
+        <h2>2. Teams</h2>
+        <p><strong>Teams</strong> are groups of people working towards a common goal. Each team has its own default
+            workflow, cycle settings, and projects. Issues belong to a Team.</p>
+        <p><em>Examples: "Core Product", "Marketing", "Infrastructure"</em></p>
+
+        <h2>3. Projects</h2>
+        <p><strong>Projects</strong> are finite initiatives that have a start and end date (though they can be ongoing).
+            Projects belong to a Team but can be cross-linked. A Project contains many Issues.</p>
+        <p><em>Examples: "Q3 Website Redesign", "API v2 Migration", "Android App Launch"</em></p>
+
+        <h2>4. Issues</h2>
+        <p>The <strong>Issue</strong> is the atomic unit of work in Synapse. Every task, bug, or feature request is an
+            Issue. Issues must belong to a Team and can optionally belong to a Project, Cycle, or Milestone.</p>
+
+        <h3>Issue Properties</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>ID</strong></td>
+                    <td>Unique identifier (e.g., <code>ENG-123</code>). Used in Git commits and URLs.</td>
+                </tr>
+                <tr>
+                    <td><strong>Status</strong></td>
+                    <td>The current state (Backlog, Todo, In Progress, Done, Canceled).</td>
+                </tr>
+                <tr>
+                    <td><strong>Priority</strong></td>
+                    <td>Urgency level (No Priority, Low, Medium, High, Urgent).</td>
+                </tr>
+                <tr>
+                    <td><strong>Assignee</strong></td>
+                    <td>The person responsible for completing the issue.</td>
+                </tr>
+                <tr>
+                    <td><strong>Cycle</strong></td>
+                    <td>The time period (sprint) this issue is scheduled for.</td>
+                </tr>
+                <tr>
+                    <td><strong>Estimate</strong></td>
+                    <td>Complexity points (e.g., 1, 2, 3, 5, 8). Used for velocity tracking.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Sub-issues</h3>
+        <p>Break down complex tasks into smaller pieces. Sub-issues are full-fledged issues that have a parent. They can
+            be assigned to different people and have their own cycles.</p>
+
+        <h3>Dependencies</h3>
+        <p>Link issues to express relationships:</p>
+        <ul>
+            <li><strong>Blocking:</strong> Use when Issue A cannot start until Issue B is finished.</li>
+            <li><strong>Related:</strong> Use when two issues share context but aren't blocking.</li>
+            <li><strong>Duplicate:</strong> Use to merge two identical issues.</li>
+        </ul>
+
+        <h2>The "Synapse Way"</h2>
+        <p>We believe in <strong>low-maintenance</strong> project management. Synapse is opinionated:</p>
+        <ul>
+            <li><strong>Don't delete, Archive:</strong> Maintain history without clutter.</li>
+            <li><strong>Cycles occur automatically:</strong> Don't waste time manually starting/stopping sprints.</li>
+            <li><strong>Issues move themselves:</strong> Git integration closes issues when code merges.</li>
+        </ul>
+    </main>
+</body>
+
+</html>

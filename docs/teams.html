@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Management - Synapse Documentation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="docs-sidebar">
+        <a href="../index.html" class="docs-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                <line x1="12" y1="22" x2="12" y2="15.5" />
+                <polyline points="22,8.5 12,15.5 2,8.5" />
+                <polyline points="2,15.5 12,8.5 22,15.5" />
+                <line x1="12" y1="2" x2="12" y2="8.5" />
+            </svg>
+            Synapse
+        </a>
+        <div class="nav-group">
+            <div class="nav-group-title">Overview</div>
+            <a href="index.html" class="nav-link">Getting Started</a>
+            <a href="core-concepts.html" class="nav-link">Core Concepts</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Features</div>
+            <a href="issues.html" class="nav-link">Issues & Views</a>
+            <a href="cycles.html" class="nav-link">Cycles & Sprints</a>
+            <a href="roadmaps.html" class="nav-link">Roadmaps</a>
+            <a href="workflows.html" class="nav-link">Workflows</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-group-title">Advanced</div>
+            <a href="git-integration.html" class="nav-link">Git Integrations</a>
+            <a href="api.html" class="nav-link">API Reference</a>
+            <a href="teams.html" class="nav-link active">Team Management</a>
+            <a href="shortcuts.html" class="nav-link">Keyboard Shortcuts</a>
+        </div>
+    </nav>
+
+    <main class="docs-content">
+        <h1>Team Management</h1>
+        <p class="page-subtitle">Roles, permissions, and security for your organization.</p>
+
+        <h2>Roles & Permissions</h2>
+        <p>Synapse uses a simple but powerful role-based access control system to ensure data security.</p>
+
+        <table class="docs-table">
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Capabilities</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Admin</strong></td>
+                    <td>Full access to workspace settings, billing, integrations, and member management.</td>
+                </tr>
+                <tr>
+                    <td><strong>Member</strong></td>
+                    <td>Can create issues, join open teams, and edit content. Cannot change billing or delete workspace.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Guest</strong></td>
+                    <td>Restricted access. Can only see projects they are explicitly invited to. Ideal for clients and
+                        contractors.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Single Sign-On (SSO)</h2>
+        <p>Enterprise workspaces can enable SAML SSO to manage access via their identity provider (Okta, Google
+            Workspace, Azure AD, etc.).</p>
+
+        <div class="tip-box"
+            style="background: #f0fdf4; border-left: 4px solid #22c55e; padding: 16px; margin: 24px 0;">
+            <strong>Setup Guide:</strong> To enable SSO, navigate to <strong>Settings > Security > Authentication
+                method</strong>. You will need your IdP's Metadata XML.
+        </div>
+
+        <h3>Enforced SSO</h3>
+        <p>Admins can choose to <strong>enforce SSO</strong>, requiring all members to log in via the identity provider.
+            This disables password login for non-guest users.</p>
+
+        <h2>SCIM Provisioning</h2>
+        <p>With SCIM (System for Cross-domain Identity Management), you can automate the lifecycle of your users:</p>
+        <ul>
+            <li><strong>Auto-provisioning:</strong> Automatically create Synapse accounts when users are assigned the
+                app in Okta.</li>
+            <li><strong>Auto-deprovisioning:</strong> Instantly revoke access when a user leaves the company.</li>
+            <li><strong>group Sync:</strong> Sync IdP groups to Synapse Teams automatically.</li>
+        </ul>
+    </main>
+</body>
+
+</html>
