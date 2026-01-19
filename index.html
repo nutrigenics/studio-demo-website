@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapse — Modern Project Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                    <line x1="12" y1="22" x2="12" y2="15.5" />
+                    <polyline points="22,8.5 12,15.5 2,8.5" />
+                    <polyline points="2,15.5 12,8.5 22,15.5" />
+                    <line x1="12" y1="2" x2="12" y2="8.5" />
+                </svg>
+                Synapse
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#integrations">Integrations</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="nav-actions">
+                <a href="#" class="nav-link-muted">Log in</a>
+                <a href="#" class="btn btn-primary">Start free trial</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="badge">New</span>
+                Synapse 2.0 is now available — <a href="#">Read the changelog</a>
+            </div>
+            <h1 class="hero-title">
+                Build products<br>with precision
+            </h1>
+            <p class="hero-subtitle">
+                Synapse is the project management tool for modern development teams.
+                Streamline issues, sprints, and roadmaps in one unified workspace.
+            </p>
+            <div class="hero-actions">
+                <a href="#" class="btn btn-primary btn-lg">Start building for free</a>
+                <a href="#" class="btn btn-secondary btn-lg">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    Watch demo
+                </a>
+            </div>
+            <!-- Stats Section -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value">50,000+</span>
+                    <span class="stat-label">Teams using Synapse</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">4.9/5</span>
+                    <span class="stat-label">Average rating on G2</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">99.99%</span>
+                    <span class="stat-label">Uptime SLA</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">50ms</span>
+                    <span class="stat-label">Average response time</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="dashboard-image.png" alt="Synapse Dashboard" class="dashboard-image">
+            </div>
+        </div>
+        <div class="hero-grid-background" id="hero-grid"></div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('hero-grid');
+            const gridSize = 80; // match CSS background-size
+
+            // Elements to avoid flickering behind
+            const avoidElements = [
+                document.querySelector('.hero-title'),
+                document.querySelector('.hero-subtitle'),
+                document.querySelector('.hero-actions')
+            ];
+
+            function checkCollision(x, y) {
+                // Get grid container offset
+                const gridRect = grid.getBoundingClientRect();
+
+                // Square coordinates in viewport space
+                const squareLeft = gridRect.left + x;
+                const squareTop = gridRect.top + y;
+                const squareRight = squareLeft + gridSize;
+                const squareBottom = squareTop + gridSize;
+
+                // Check overlap with each text element
+                for (const el of avoidElements) {
+                    if (!el) continue;
+                    const rect = el.getBoundingClientRect();
+
+                    // Add some padding to the avoidance zone
+                    const padding = 20;
+
+                    if (squareRight > rect.left - padding &&
+                        squareLeft < rect.right + padding &&
+                        squareBottom > rect.top - padding &&
+                        squareTop < rect.bottom + padding) {
+                        return true; // Collision detected
+                    }
+                }
+                return false;
+            }
+
+            function createSquare() {
+                const width = grid.offsetWidth;
+                const height = grid.offsetHeight;
+
+                // Calculate random grid position
+                const cols = Math.floor(width / gridSize);
+                const rows = Math.floor(height / gridSize);
+
+                const x = Math.floor(Math.random() * cols) * gridSize;
+                const y = Math.floor(Math.random() * rows) * gridSize;
+
+                // Don't create if it overlaps with text
+                if (checkCollision(x, y)) {
+                    return;
+                }
+
+                const square = document.createElement('div');
+                square.classList.add('grid-square');
+                square.style.left = `${x}px`;
+                square.style.top = `${y}px`;
+
+                grid.appendChild(square);
+
+                // Fade in
+                requestAnimationFrame(() => {
+                    square.style.opacity = '1';
+                });
+
+                // Fade out and remove
+                setTimeout(() => {
+                    square.style.opacity = '0';
+                    setTimeout(() => {
+                        square.remove();
+                    }, 1500); // Wait for transition to finish
+                }, 2000); // Keep visible for 2s
+            }
+
+            // Create random squares periodically
+            setInterval(createSquare, 400);
+        });
+    </script>
+
+    <!-- Logos Section -->
+    <section class="logos">
+        <div class="container">
+            <p class="logos-title">Trusted by teams at</p>
+            <div class="logos-grid">
+                <div class="logo-item">
+                    <img src="https://cdn.simpleicons.org/vercel/000000" alt="Vercel" style="height: 24px;">
+                    <span>Vercel</span>
+                </div>
+                <div class="logo-item">
+                    <img src="https://cdn.simpleicons.org/stripe/000000" alt="Stripe" style="height: 24px;">
+                    <span>Stripe</span>
+                </div>
+                <div class="logo-item">
+                    <img src="https://cdn.simpleicons.org/notion/000000" alt="Notion" style="height: 24px;">
+                    <span>Notion</span>
+                </div>
+                <div class="logo-item">
+                    <img src="https://cdn.simpleicons.org/figma/000000" alt="Figma" style="height: 24px;">
+                    <span>Figma</span>
+                </div>
+                <div class="logo-item">
+                    <img src="https://cdn.simpleicons.org/discord/000000" alt="Discord" style="height: 24px;">
+                    <span>Discord</span>
+                </div>
+                <div class="logo-item">
+                    <img src="https://cdn.simpleicons.org/shopify/000000" alt="Shopify" style="height: 24px;">
+                    <span>Shopify</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Built for how you work</h2>
+                <p class="section-subtitle">
+                    Every feature designed to reduce friction and keep your team focused on what matters.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="13 17 18 12 13 7" />
+                            <polyline points="6 17 11 12 6 7" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Keyboard-first design</h3>
+                    <p class="feature-description">
+                        Navigate, create, and manage issues without touching your mouse.
+                        Over 50 keyboard shortcuts for power users. Press <kbd>?</kbd> to see all commands.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Automated cycles</h3>
+                    <p class="feature-description">
+                        Set sprint duration once and let Synapse handle the rest.
+                        Automatic issue rollover, velocity tracking, and burndown charts included.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                            <line x1="12" y1="22.08" x2="12" y2="12" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Git integration</h3>
+                    <p class="feature-description">
+                        Connect with GitHub, GitLab, or Bitbucket. Auto-link commits and PRs to issues.
+                        Mention issue IDs in branch names for automatic status updates.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Team workspaces</h3>
+                    <p class="feature-description">
+                        Organize projects by team with dedicated workspaces.
+                        Fine-grained permissions, custom workflows, and team-specific settings.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Real-time analytics</h3>
+                    <p class="feature-description">
+                        Track velocity, cycle time, and throughput with live dashboards.
+                        Identify bottlenecks before they become problems with predictive insights.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Desktop & mobile apps</h3>
+                    <p class="feature-description">
+                        Native apps for macOS, Windows, iOS, and Android.
+                        Offline support with automatic sync when you're back online.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Loved by teams worldwide</h2>
+                <p class="section-subtitle">
+                    See what teams are saying about their experience with Synapse.
+                </p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Synapse transformed how our team works. We've cut our sprint planning time by 70% and
+                            increased velocity by 40%. The keyboard shortcuts alone make it worth it."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <span class="author-name">Sarah Mitchell</span>
+                            <span class="author-role">Engineering Lead at Stripe</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"Finally, a project management tool that developers actually want to use. The Git integration
+                            is seamless, and the real-time sync means no more merge conflicts on our roadmap."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JC</div>
+                        <div class="author-info">
+                            <span class="author-name">James Chen</span>
+                            <span class="author-role">CTO at Vercel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"We migrated from Jira to Synapse and never looked back. Our team's happiness score went up
+                            35 points. It's like the Linear experience at half the price."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EW</div>
+                        <div class="author-info">
+                            <span class="author-name">Emily Watson</span>
+                            <span class="author-role">VP Engineering at Notion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get started in minutes</h2>
+                <p class="section-subtitle">
+                    From signup to shipping — Synapse gets you up and running fast.
+                </p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Create your workspace</h3>
+                    <p class="step-description">
+                        Sign up with your email or SSO. Invite your team with a single link. Import existing issues from
+                        Jira, Asana, or Linear in one click.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Set up your workflow</h3>
+                    <p class="step-description">
+                        Choose from pre-built templates or create custom workflows. Configure cycle duration, priority
+                        levels, and team permissions.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Connect your tools</h3>
+                    <p class="step-description">
+                        Integrate with GitHub, Slack, Figma, and 50+ other tools. Automate status updates and sync your
+                        entire workflow.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Ship faster</h3>
+                    <p class="step-description">
+                        Start building with real-time collaboration. Track progress with live dashboards. Hit your goals
+                        with data-driven insights.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="use-cases">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Built for every team</h2>
+                <p class="section-subtitle">
+                    From startups to enterprises, Synapse adapts to how your team works.
+                </p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-case-card">
+                    <div class="use-case-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="use-case-title">Engineering Teams</h3>
+                    <p class="use-case-description">
+                        Manage sprints, track bugs, and ship features faster. Native Git integration keeps code and
+                        issues in sync automatically.
+                    </p>
+                    <ul class="use-case-features">
+                        <li>Sprint planning & velocity tracking</li>
+                        <li>GitHub/GitLab auto-linking</li>
+                        <li>Release management</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h3 class="use-case-title">Product Teams</h3>
+                    <p class="use-case-description">
+                        Build and share product roadmaps. Collect customer feedback and prioritize features with
+                        data-driven decisions.
+                    </p>
+                    <ul class="use-case-features">
+                        <li>Visual roadmaps & timelines</li>
+                        <li>Feature request tracking</li>
+                        <li>Customer feedback loops</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="use-case-title">Design Teams</h3>
+                    <p class="use-case-description">
+                        Manage design sprints and creative projects. Keep Figma files synced and design feedback
+                        organized in one place.
+                    </p>
+                    <ul class="use-case-features">
+                        <li>Design sprint templates</li>
+                        <li>Figma integration</li>
+                        <li>Asset management</li>
+                    </ul>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    <h3 class="use-case-title">Startups</h3>
+                    <p class="use-case-description">
+                        Move fast with a tool designed for speed. Start free and scale as you grow — no enterprise
+                        contracts required.
+                    </p>
+                    <ul class="use-case-features">
+                        <li>Free tier for small teams</li>
+                        <li>Quick onboarding</li>
+                        <li>Scales with your growth</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="integrations" class="integrations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Connects with your stack</h2>
+                <p class="section-subtitle">
+                    Synapse integrates with the tools you already use. No context switching required.
+                </p>
+            </div>
+            <div class="integrations-grid">
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </div>
+                    <h4 class="integration-name">GitHub</h4>
+                    <p class="integration-desc">Auto-link PRs and commits to issues</p>
+                </div>
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M22.672 15.226l-2.432.811.841 2.515c.33 1.019-.209 2.127-1.23 2.456-1.15.325-2.148-.321-2.463-1.226l-.84-2.518-5.013 1.677.84 2.517c.391 1.203-.434 2.542-1.831 2.542-.88 0-1.601-.564-1.86-1.314l-.842-2.516-2.431.809c-1.135.328-2.145-.317-2.463-1.229-.329-1.018.211-2.127 1.231-2.456l2.432-.809-1.621-4.823-2.432.808c-1.355.384-2.558-.59-2.558-1.839 0-.817.509-1.582 1.327-1.846l2.433-.809-.842-2.515c-.33-1.02.211-2.129 1.232-2.458 1.02-.329 2.13.209 2.461 1.229l.842 2.515 5.011-1.677-.839-2.517c-.403-1.238.484-2.553 1.843-2.553.819 0 1.585.509 1.85 1.326l.841 2.517 2.431-.81c1.02-.33 2.131.211 2.461 1.229.332 1.018-.21 2.126-1.23 2.456l-2.433.809 1.622 4.823 2.433-.809c1.242-.401 2.557.484 2.557 1.838 0 .819-.51 1.583-1.328 1.847zm-8.992-6.428l-5.01 1.675 1.619 4.828 5.011-1.674-1.62-4.829z" />
+                        </svg>
+                    </div>
+                    <h4 class="integration-name">Slack</h4>
+                    <p class="integration-desc">Get notified on issue updates</p>
+                </div>
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M4.5 4.5c0-1.105.895-2 2-2h11c1.105 0 2 .895 2 2v15c0 1.105-.895 2-2 2h-11c-1.105 0-2-.895-2-2v-15zm3 2v2h8v-2h-8zm0 4v2h8v-2h-8zm0 4v2h5v-2h-5z" />
+                        </svg>
+                    </div>
+                    <h4 class="integration-name">Notion</h4>
+                    <p class="integration-desc">Sync docs and wikis bi-directionally</p>
+                </div>
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.271 0a2.528 2.528 0 0 1-2.521 2.521 2.528 2.528 0 0 1-2.521-2.521V2.522A2.528 2.528 0 0 1 15.164 0a2.528 2.528 0 0 1 2.521 2.522v6.312zm-2.521 10.122a2.528 2.528 0 0 1 2.521 2.522A2.528 2.528 0 0 1 15.164 24a2.528 2.528 0 0 1-2.521-2.522v-2.522h2.521zm0-1.271a2.528 2.528 0 0 1-2.521-2.521 2.528 2.528 0 0 1 2.521-2.521h6.314A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.521h-6.314z" />
+                        </svg>
+                    </div>
+                    <h4 class="integration-name">Linear</h4>
+                    <p class="integration-desc">Import existing issues seamlessly</p>
+                </div>
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M0 12c0 5.123 3.211 9.497 7.73 11.218-.11-.937-.227-2.482.025-3.566.217-.932 1.401-5.938 1.401-5.938s-.357-.715-.357-1.774c0-1.66.962-2.9 2.161-2.9 1.02 0 1.512.765 1.512 1.682 0 1.025-.653 2.557-.99 3.978-.281 1.189.597 2.159 1.769 2.159 2.123 0 3.756-2.239 3.756-5.471 0-2.861-2.056-4.86-4.991-4.86-3.398 0-5.393 2.549-5.393 5.184 0 1.027.395 2.127.889 2.726a.36.36 0 0 1 .083.343c-.091.378-.293 1.189-.332 1.355-.053.218-.173.265-.4.159-1.492-.694-2.424-2.875-2.424-4.627 0-3.769 2.737-7.229 7.892-7.229 4.144 0 7.365 2.953 7.365 6.899 0 4.117-2.595 7.431-6.199 7.431-1.211 0-2.348-.63-2.738-1.373 0 0-.599 2.282-.744 2.84-.282 1.084-1.064 2.456-1.549 3.235C9.584 23.815 10.77 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0 0 5.373 0 12z" />
+                        </svg>
+                    </div>
+                    <h4 class="integration-name">Figma</h4>
+                    <p class="integration-desc">Embed designs directly in issues</p>
+                </div>
+                <div class="integration-card">
+                    <div class="integration-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.005 1.005 0 0 0 23.013 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="integration-name">Jira</h4>
+                    <p class="integration-desc">One-click migration from Jira</p>
+                </div>
+            </div>
+            <div class="integrations-cta">
+                <a href="#" class="link-arrow">View all 50+ integrations →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Simple, transparent pricing</h2>
+                <p class="section-subtitle">
+                    Start free. Upgrade when you need more. No hidden fees, no surprises.
+                </p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Free</h3>
+                        <p class="pricing-desc">For individuals and small teams getting started</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price">$0</span>
+                        <span class="period">per member / month</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Up to 10 team members</li>
+                        <li>Unlimited issues</li>
+                        <li>Basic roadmaps</li>
+                        <li>GitHub integration</li>
+                        <li>7-day issue history</li>
+                        <li>Community support</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary btn-block">Get started free</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most popular</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Pro</h3>
+                        <p class="pricing-desc">For growing teams that need more power</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price">$8</span>
+                        <span class="period">per member / month</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Unlimited team members</li>
+                        <li>Unlimited issues</li>
+                        <li>Advanced roadmaps</li>
+                        <li>All integrations</li>
+                        <li>Unlimited history</li>
+                        <li>Priority support</li>
+                        <li>Custom workflows</li>
+                        <li>Analytics dashboard</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary btn-block">Start 14-day trial</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Enterprise</h3>
+                        <p class="pricing-desc">For organizations with advanced needs</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price">Custom</span>
+                        <span class="period">contact for pricing</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>Everything in Pro</li>
+                        <li>SAML SSO</li>
+                        <li>SCIM provisioning</li>
+                        <li>Audit logs</li>
+                        <li>Custom SLA</li>
+                        <li>Dedicated support</li>
+                        <li>On-premise option</li>
+                        <li>Custom integrations</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary btn-block">Contact sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently asked questions</h2>
+                <p class="section-subtitle">
+                    Everything you need to know about Synapse.
+                </p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        How does Synapse compare to Linear?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Synapse is built with similar design principles to Linear — speed, keyboard-first navigation,
+                            and beautiful UI. However, we offer more affordable pricing (starting free vs $8/user),
+                            deeper Git integration with automatic commit linking, and a built-in roadmap feature that
+                            doesn't require a separate tool. We also support on-premise deployment for Enterprise
+                            customers who need it.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        Can I import my existing issues from Jira?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes! We have a one-click migration tool for Jira that imports all your projects, issues,
+                            sprints, comments, and attachments. The migration typically takes 5-10 minutes depending on
+                            your data size. We also support imports from Linear, Asana, Trello, GitHub Issues, and
+                            GitLab Issues. Your data structure and relationships are preserved during migration.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        Is my data secure?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Security is our top priority. All data is encrypted at rest using AES-256 and in transit
+                            using TLS 1.3. We're SOC 2 Type II certified and GDPR compliant. We use AWS infrastructure
+                            with data centers in the US and EU. Enterprise customers can choose their data residency
+                            region. We also offer on-premise deployment for organizations that require it. Our security
+                            practices are audited annually by independent third parties.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        What integrations do you support?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>We support 50+ integrations including: Git providers (GitHub, GitLab, Bitbucket),
+                            communication (Slack, Discord, Microsoft Teams), documentation (Notion, Confluence), design
+                            (Figma, Sketch), and many more. We also have a REST API and webhooks for custom
+                            integrations. Our Zapier integration connects you to 5,000+ additional apps.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        Do you offer discounts for startups or non-profits?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Yes! Startups with less than $5M in funding get 50% off Pro plans for the first year.
+                            Non-profits and educational institutions get 70% off. Open source projects that are actively
+                            maintained get Pro features for free. Contact our team at startups@synapse.dev or
+                            nonprofits@synapse.dev to apply.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        Can I use Synapse offline?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Our desktop apps (macOS and Windows) support full offline mode. You can view, create, and
+                            edit issues while offline. Changes sync automatically when you reconnect. The mobile apps
+                            support read-only offline access with the ability to create new issues that sync later.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        What's your refund policy?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>We offer a no-questions-asked 30-day money-back guarantee on all paid plans. If Synapse isn't
+                            the right fit for your team, just email support@synapse.dev within 30 days of your purchase
+                            and we'll issue a full refund. No hoops to jump through.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        How do cycles and sprints work?
+                        <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Cycles in Synapse are time-boxed periods (typically 1-2 weeks) for organizing work. You set
+                            the duration once, and Synapse automatically creates new cycles, rolls over incomplete
+                            issues, and calculates team velocity. Each cycle includes a planning view, active work
+                            board, and retrospective summary. You can customize cycle duration per team and enable
+                            automatic issue prioritization based on historical data.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">Ready to build better software?</h2>
+            <p class="cta-subtitle">
+                Join thousands of teams shipping faster with Synapse.
+            </p>
+            <div class="cta-actions">
+                <a href="#" class="btn btn-primary btn-lg">Start free trial</a>
+                <a href="#" class="btn btn-secondary btn-lg">Schedule a demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                            <line x1="12" y1="22" x2="12" y2="15.5" />
+                            <polyline points="22,8.5 12,15.5 2,8.5" />
+                            <polyline points="2,15.5 12,8.5 22,15.5" />
+                            <line x1="12" y1="2" x2="12" y2="8.5" />
+                        </svg>
+                        Synapse
+                    </a>
+                    <p class="footer-tagline">Modern project management for development teams.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Product</h4>
+                        <ul>
+                            <li><a href="#">Features</a></li>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">Integrations</a></li>
+                            <li><a href="#">Changelog</a></li>
+                            <li><a href="#">Roadmap</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Company</h4>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Resources</h4>
+                        <ul>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">API Reference</a></li>
+                            <li><a href="#">Community</a></li>
+                            <li><a href="#">Status</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4 class="footer-heading">Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacy</a></li>
+                            <li><a href="#">Terms</a></li>
+                            <li><a href="#">Security</a></li>
+                            <li><a href="#">DPA</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Synapse, Inc. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Discord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://lawa-chatbot-widget.netlify.app/chatbot-widget.js"
+        data-api-key="cb_xYhGuCa8AEU-z9acGfUcV4cYvg4HeAv0wRJWQxojL04" data-api-base="wss://chat.lawa.app"
+        data-api-url="https://chat.lawa.app" data-chatbot-name="Synapse Assistant" data-theme="light"
+        data-position="bottom-right" data-primary-color="#0051ff" data-text-color="#ffffff"
+        data-greeting="Hello! How can I help you today?" data-placeholder="Type your message..."
+        data-chatbot-tone="friendly" data-response-length="balanced" data-language="en"
+        data-enable-typing-indicator="true" data-enable-sound-notifications="false" data-max-retries="3"
+        data-reconnect-delay="2000" async>
+        </script>
+</body>
+
+</html>
